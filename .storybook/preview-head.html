@@ -11,7 +11,7 @@
 <link href="css/dark-theme-storybook.css" rel="stylesheet" />
 <style type="text/css">
     :root {
-        --sb-example-surface: var(--steel-20);
+        --sb-example-surface: var(--unique-background);
         --body-font-family: PT Root UI;
         --body-font-style: normal;
         --body-font-weight: 500;
@@ -19,10 +19,6 @@
         --body-font-size: 18px;
     }
 
-
-    :root[data-theme="dark-theme"] {
-        --sb-example-surface: var(--background-default);
-    }
 
     input, button, select, textarea {
         font-family: inherit;
@@ -146,6 +142,13 @@
 
     body {
         background-color: var(--background-default, var(--sb-loading-bg));
+    }
+
+    body.sb-show-main {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
     }
 
     .sbdocs-wrapper {

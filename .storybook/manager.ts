@@ -1,4 +1,5 @@
 import './DeviceToolbar';
+import './ThemeToolbar';
 
 const metadata = document.querySelector<HTMLMetaElement>('meta[name="ds-package"]')!;
 

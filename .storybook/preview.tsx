@@ -7,6 +7,7 @@ import '../public/css/main.css';
 import { isStyleProp } from '../src/components/_storybook/ArgumentsTable/isStyleProp';
 import PreviewSkeleton from '../src/components/_storybook/PreviewSkeleton';
 import { defaultDevice, devices } from './devices';
+import { withPalette } from './PalettePreview';
 import { storybookLightTheme } from './storybookTheme';
 
 type DocsModule = typeof import('sb-theme-switcher/docs');
@@ -35,6 +36,20 @@ export const argTypesEnhancers: ArgTypesEnhancer[] = [
     )
 ];
 
+export const args = { colorPalette: 'low' };
+export const globalTypes = {
+  colorPalette: { description: 'Палитра только для примеров компонентов' }
+};
+export const argTypes = {
+  colorPalette: {
+    name: 'Цветовая палитра',
+    description: 'Палитры со страницы «Цвета»: палитра для цехов и акцентная палитра со значениями из Figma.',
+    options: ['low', 'high'],
+    control: false,
+    table: { disable: true }
+  }
+};
+
 export const parameters = {
   viewport: { options: devices },
   actions: { argTypesRegex: '^on[A-Z].*' },
@@ -51,9 +66,9 @@ export const parameters = {
   layout: 'centered',
   backgrounds: {
     options: {
-      default: { name: 'default', value: 'var(--background-default, #edeeef)' },
-      info: { name: 'info', value: 'var(--background-info, #636f7f)' },
-      blue: { name: 'blue', value: 'var(--background-blue, #4c5f73)' }
+      default: { name: 'unique-background', value: 'var(--unique-background, #edeeef)' },
+      steel10: { name: 'steel-10', value: 'var(--steel-10, #ffffff)' },
+      mnemo10: { name: 'mnemo-10', value: 'var(--mnemo-10, #f2f6fb)' }
     }
   },
   docs: {
@@ -90,6 +105,7 @@ export const parameters = {
 };
 
 export const decorators = [
+  withPalette,
   (Story: React.ComponentType) => (
     <BrowserRouter>
       <Story />
